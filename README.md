@@ -40,6 +40,25 @@ Create a virtual environnement in the ``megamicros`` repository and install the 
   > pip install -e ./
 ```
 
+## Acoustic processing (3.2.0)
+
+`megamicros.acoustics` reads the recordings of MµBoard 5 and computes the beamforming maps as MµBoard 5 does:
+
+```python
+from megamicros.acoustics import Recording, FdasBeamformer, scan_grid, circular_array, frf
+
+rec = Recording("muh5-20261128-165305.h5")          # and the files of its session that follow
+bf = FdasBeamformer(circular_array(32, 0.175),        # microphone positions (m), in the order of rec.mems
+                    scan_grid(31, 31, z=1.0, half_x=1.5, half_y=1.5),
+                    rec.sampling_frequency, fft_length=1024, fmin=1000, fmax=8000)
+frame = rec.read(t_start=2.0, t_stop=2.0 + 1024 / rec.sampling_frequency)
+image = bf.compute(frame).reshape(31, 31)             # dB, rows y, columns x
+
+response = frf.ics43434()                             # the MEMS' average frequency response
+```
+
+See the docstrings of `megamicros.acoustics.recording`, `.beamforming`, `.frf` and `.omp`.
+
 ## Issues with usb access
 
 ### On windows systems

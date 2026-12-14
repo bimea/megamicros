@@ -2,6 +2,20 @@
 
 ## Releases
 
+### 3.2.0
+
+New module `megamicros.acoustics` (the algorithms of 3.0.x, back, and those of MµBoard 5):
+
+- `Recording`: the muh5 recordings of MµBoard 5 and the antennas (megamicros-engine), read by time range and
+  channel, a session of several files (`-001.h5`, `-002.h5`...) as one signal.
+- `FdasBeamformer`: frequency-domain delay-and-sum beamforming, near field (any points; `scan_grid`) and far field
+  (`phi_deg`, `theta_deg`), band sum or peak, "physical" or "server" convention. The same maps as MµBoard 5 and the
+  antennas: within 2e-5 dB of the engine's on a real 32-MEMS recording.
+- `frf`: the microphones' frequency response: Bimea's ICS-43434 average (the desktop's default correction), curves
+  in MµBoard's JSON format, correction of power and amplitude spectra.
+- `omp`: Orthogonal Matching Pursuit (from 3.0.4).
+- Tests: `tests/test_acoustics.py` (pytest).
+
 ### 3.1.7
 
 - Fix reset issue (only visible on linux systems) by adding FX3 reset to FPGA normal reset before starting acquisition
